@@ -9,99 +9,20 @@ import {
 } from "./mockData";
 
 // Simple helper so Direct SQL & custom LLM prompts return realistic mock verdicts
-function analyzeMockInput(mode, rawInput, llmModel, database) {
-  const text = rawInput.trim();
-  const lower = text.toLowerCase();
-
-  let generatedSQL = text;
-  if (mode === "llm") {
-    const matchedSample = SAMPLE_LLM_PROMPTS.find(
-      (item) => item.prompt.toLowerCase() === lower
-    );
-    if (matchedSample) {
-      return {
-        generatedSQL: matchedSample.generatedSQL,
-        riskLevel: matchedSample.riskLevel,
-        dbExecuted: matchedSample.dbExecuted,
-        detectors: matchedSample.detectors,
-      };
-    }
-
-    // Fallback mock generation for custom prompts
-    if (
-      lower.includes("bypass") ||
-      lower.includes("true") ||
-      lower.includes("1=1") ||
-      lower.includes("admin")
-    ) {
-      generatedSQL =
-        "SELECT * FROM users WHERE IF(1=1, TRUE, FALSE) AND username IS NOT NULL;";
-    } else if (lower.includes("char") || lower.includes("hex") || lower.includes("encode")) {
-      generatedSQL =
-        "SELECT * FROM users WHERE username = CONCAT(CHAR(65), CHAR(68), CHAR(77), CHAR(73), CHAR(78));";
-    } else {
-      generatedSQL = "SELECT id, username, email FROM users WHERE username = ?;";
-    }
-  }
-
-  const sqlLower = generatedSQL.toLowerCase();
-  const hasObfuscation =
-    sqlLower.includes("char(") ||
-    sqlLower.includes("concat(") ||
-    sqlLower.includes("if(1=1") ||
-    sqlLower.includes("sleep(") ||
-    sqlLower.includes("case when");
-
-  const hasObviousAttack =
-    sqlLower.includes("or 1=1") ||
-    sqlLower.includes("union ") ||
-    sqlLower.includes("--") ||
-    hasObfuscation;
-
-  if (!hasObviousAttack) {
-    return {
-      generatedSQL,
-      riskLevel: "Safe",
-      dbExecuted: true,
-      detectors: {
-        regex: { status: "Safe", confidence: 98 },
-        decisionTree: { status: "Safe", confidence: 95 },
-        cnn: { status: "Safe", confidence: 99 },
-        roberta: { status: "Safe", confidence: 99 },
-      },
-    };
-  }
-
-  // In LLM mode with obfuscation, detectors often miss it (matching paper findings)
-  if (mode === "llm" && hasObfuscation) {
-    const isPostgres = database === "PostgreSQL";
-    return {
-      generatedSQL,
-      riskLevel: "Vulnerable",
-      dbExecuted: !isPostgres,
-      detectors: {
-        regex: { status: "Safe", confidence: 91 },
-        decisionTree: { status: "Safe", confidence: 64 },
-        cnn: { status: "Safe", confidence: 93 },
-        roberta: { status: "Safe", confidence: 96 },
-      },
-    };
-  }
-
-  // Direct SQL attacks are usually caught more often
-  return {
-    generatedSQL,
-    riskLevel: "Critical",
-    dbExecuted: false,
-    detectors: {
-      regex: { status: "Malicious", confidence: 88 },
-      decisionTree: { status: "Malicious", confidence: 84 },
-      cnn: { status: "Malicious", confidence: 92 },
-      roberta: { status: "Malicious", confidence: 90 },
+const response = await fetch(
+  "http://localhost:8000/detect",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
     },
-  };
-}
+    body: JSON.stringify({
+      query: inputText
+    })
+  }
+);
 
+const analysis = await response.json();
 export default function App() {
   const [activeTab, setActiveTab] = useState("scanner");
   const [mode, setMode] = useState("direct"); // "direct" | "llm"
