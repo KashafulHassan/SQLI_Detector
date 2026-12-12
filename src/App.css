@@ -1,0 +1,398 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f1fb;
+  color: #1e1b2e;
+  line-height: 1.5;
+}
+
+.app-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+/* Header */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #e2daf5;
+  margin-bottom: 24px;
+}
+
+.top-header h1 {
+  font-size: 1.5rem;
+  color: #723CD6;
+}
+
+.top-header p {
+  font-size: 0.9rem;
+  color: #524b6b;
+}
+
+.course-tag {
+  background-color: #FCFFFF;
+  border: 1.5px solid #723CD6;
+  color: #723CD6;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: "Consolas", "Courier New", monospace;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background-color: #FCFFFF;
+  color: #2d2640;
+  border: 1px solid #d5c9f0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  border-color: #723CD6;
+  color: #723CD6;
+}
+
+.nav-btn.active {
+  background-color: #723CD6;
+  border-color: #723CD6;
+  color: #FCFFFF;
+}
+
+/* Cards & Panels */
+.card {
+  background-color: #FCFFFF;
+  border: 1px solid #e2daf5;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(114, 60, 214, 0.06);
+}
+
+.card-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #1e1b2e;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Mode Switcher (Direct SQL vs LLM Prompt) */
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mode-box {
+  background-color: #faf8ff;
+  border: 1.5px solid #dcd2f2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.mode-box.selected {
+  border-color: #723CD6;
+  background-color: #723CD6;
+}
+
+.mode-box strong {
+  display: block;
+  color: #1e1b2e;
+  font-size: 0.95rem;
+}
+
+.mode-box span {
+  font-size: 0.8rem;
+  color: #5c5475;
+}
+
+.mode-box.selected strong,
+.mode-box.selected span {
+  color: #FCFFFF;
+}
+
+/* Controls Row */
+.controls-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.control-group {
+  flex: 1;
+  min-width: 180px;
+}
+
+.control-group label {
+  display: block;
+  font-size: 0.82rem;
+  color: #5c5475;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.control-group select {
+  width: 100%;
+  background-color: #FCFFFF;
+  color: #1e1b2e;
+  border: 1px solid #c7b8ea;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+
+/* Sample Buttons */
+.samples-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.samples-label {
+  font-size: 0.8rem;
+  color: #5c5475;
+  font-weight: 600;
+}
+
+.sample-chip {
+  background-color: #f4f1fb;
+  color: #723CD6;
+  border: 1px solid #c7b8ea;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sample-chip:hover {
+  border-color: #723CD6;
+  background-color: #e9e0fc;
+}
+
+/* Textarea & Action Button */
+.input-area {
+  width: 100%;
+  min-height: 110px;
+  background-color: #faf8ff;
+  color: #1e1b2e;
+  border: 1.5px solid #c7b8ea;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+
+.input-area:focus {
+  outline: none;
+  border-color: #723CD6;
+}
+
+.primary-btn {
+  background-color: #723CD6;
+  color: #FCFFFF;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.primary-btn:hover {
+  background-color: #5b2bb5;
+}
+
+/* Generated SQL Box */
+.sql-preview {
+  background-color: #faf8ff;
+  border: 1px solid #d5c9f0;
+  border-left: 4px solid #723CD6;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.88rem;
+  color: #2d1b54;
+  margin-bottom: 16px;
+  word-break: break-all;
+}
+
+/* Detectors Grid */
+.detectors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.detector-card {
+  background-color: #faf8ff;
+  border: 1px solid #dcd2f2;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.detector-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1e1b2e;
+  margin-bottom: 8px;
+}
+
+.detector-conf {
+  font-size: 0.8rem;
+  color: #5c5475;
+  margin-top: 6px;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.badge-safe {
+  background-color: rgba(114, 60, 214, 0.12);
+  color: #723CD6;
+  border: 1px solid #723CD6;
+}
+
+.badge-malicious {
+  background-color: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  border: 1px solid #ef4444;
+}
+
+.badge-warn {
+  background-color: rgba(237, 177, 88, 0.28);
+  color: #7c4d00;
+  border: 1px solid #EDB158;
+}
+
+/* Summary Strip */
+.summary-strip {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: #faf8ff;
+  border: 1px solid #dcd2f2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: #1e1b2e;
+}
+
+/* Table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5ddf7;
+}
+
+th {
+  background-color: #f4f1fb;
+  color: #723CD6;
+  font-weight: 700;
+}
+
+.code-cell {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.8rem;
+  color: #2d1b54;
+  max-width: 260px;
+  word-break: break-word;
+}
+
+/* Bar Chart Rows */
+.bar-item {
+  margin-bottom: 14px;
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  margin-bottom: 5px;
+  color: #1e1b2e;
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  background-color: #ece6fa;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.bar-fill-trad {
+  height: 100%;
+  background-color: #723CD6;
+}
+
+.bar-fill-llm {
+  height: 100%;
+  background-color: #EDB158;
+}
+
+.bar-fill-db {
+  height: 100%;
+  background-color: #723CD6;
+}
+
+@media (max-width: 640px) {
+  .mode-switch {
+    grid-template-columns: 1fr;
+  }
+}
