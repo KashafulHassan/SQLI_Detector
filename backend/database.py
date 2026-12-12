@@ -1,9 +1,17 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-DATABASE_URL = "mysql+pymysql://root:kashaf123!K@localhost/sqli_detection"
+load_dotenv()
 
-engine = create_engine(DATABASE_URL)
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,   # Neon suspends idle DBs; this reconnects automatically
+    pool_recycle=300,
+)
 
 SessionLocal = sessionmaker(
     autocommit=False,
