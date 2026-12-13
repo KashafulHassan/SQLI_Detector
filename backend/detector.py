@@ -1,52 +1,37 @@
-DANGEROUS_PATTERNS = [
-    " or 1=1",
-    " union ",
-    "--",
-    " sleep(",
-    "drop ",
-    "truncate ",
-    "char(",
-    "concat(",
-    "information_schema",
-]
+
+from regex_detector import detect_regex
+from decision_tree_detector import detect_decision_tree
+from cnn_detector import detect_cnn
+from roberta_detector import detect_roberta
 
 
 def detect_sql(query):
 
-    query_lower = query.lower()
-
-    found = []
-
-    for pattern in DANGEROUS_PATTERNS:
-
-        if pattern in query_lower:
-            found.append(pattern)
-
-    if found:
-
-        return {
-            "prediction": "malicious",
-            "confidence": 0.94,
-            "riskLevel": "Critical",
-            "methods": {
-                "regex": "malicious",
-                "decisionTree": "malicious",
-                "cnn": "malicious",
-                "roberta": "malicious"
-            },
-            "explanation":
-            f"Detected dangerous patterns: {', '.join(found)}"
-        }
+    regex_result = detect_regex(query)
+    tree_result = detect_decision_tree(query)
+    cnn_result = detect_cnn(query)
+    roberta_result = detect_roberta(query)
 
     return {
-        "prediction": "safe",
-        "confidence": 0.98,
-        "riskLevel": "Safe",
+        "prediction": regex_result["prediction"],
+        "confidence": regex_result["confidence"],
+        "decisionTreeConfidence": tree_result["confidence"],
+        "cnnConfidence": cnn_result["confidence"],
+        "robertaConfidence": roberta_result["confidence"],
+
+        "riskLevel": regex_result["riskLevel"],
+
         "methods": {
-            "regex": "safe",
-            "decisionTree": "safe",
-            "cnn": "safe",
-            "roberta": "safe"
+            "regex": regex_result["prediction"],
+            "decisionTree": tree_result["prediction"],
+            "cnn": cnn_result["prediction"],
+            "roberta": roberta_result["prediction"]
         },
-        "explanation": "No SQL injection patterns found"
+
+        "explanation": (
+            "Regex: " + regex_result["explanation"] +
+            " Decision Tree: " + tree_result["explanation"] +
+            " CNN: " + cnn_result["explanation"] +
+            " RoBERTa + MLP: " + roberta_result["explanation"]
+        )
     }
